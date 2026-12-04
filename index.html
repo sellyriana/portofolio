@@ -151,6 +151,8 @@
     </div>
   </section>
 
+
+
   <!-- CONTACT -->
   <section id="contact" class="alt">
     <div class="container">
@@ -200,5 +202,55 @@
 
 <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="js/script.js"></script>
+
+<!-- EMAILJS LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<!-- EMAILJS CONFIGURATION -->
+<script>
+(function () {
+    emailjs.init({
+        publicKey: "yGDd25T5skZWfFb2G",
+    });
+})();
+
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const status = document.getElementById("formStatus");
+    const button = this.querySelector('button[type="submit"]');
+
+    if (!this.checkValidity()) {
+        this.classList.add("was-validated");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Mengirim...";
+    status.textContent = "";
+
+    emailjs.sendForm(
+        "service_adlymmc",
+        "template_yxd5xf3",
+        this
+    )
+    .then(function() {
+        status.textContent = "Pesan berhasil dikirim!";
+        status.style.color = "green";
+        document.getElementById("contactForm").reset();
+        document.getElementById("contactForm").classList.remove("was-validated");
+    })
+    .catch(function(error) {
+        status.textContent = "Pesan gagal dikirim. Silakan coba lagi.";
+        status.style.color = "red";
+        console.error("EmailJS Error:", error);
+    })
+    .finally(() => {
+        button.disabled = false;
+        button.textContent = "Kirim pesan";
+    });
+});
+</script>
+
 </body>
 </html>
